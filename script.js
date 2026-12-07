@@ -1,5 +1,5 @@
 // Change this to your real email so the contact form can reach you
-const CONTACT_EMAIL = "your-email@example.com";
+const CONTACT_EMAIL = "bishalsodariaus@gmail.com";
 
 const header = document.getElementById("header");
 const menuBtn = document.getElementById("menuBtn");
@@ -74,3 +74,18 @@ form.addEventListener("submit", (e) => {
 
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Lightbox for result screenshots
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+function closeLb() { lb.hidden = true; lbImg.src = ""; }
+document.querySelectorAll(".shot").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    lbImg.src = btn.dataset.full;
+    lbImg.alt = btn.querySelector("img").alt;
+    lb.hidden = false;
+  });
+});
+lb.addEventListener("click", closeLb);
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
