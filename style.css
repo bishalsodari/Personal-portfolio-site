@@ -215,3 +215,31 @@ a{color:inherit;text-decoration:none}
 .tools-note{margin-top:1.25rem;background:var(--light);border-left:4px solid var(--yellow);border-radius:8px;padding:.9rem 1.1rem;color:var(--mute);min-height:3.2em}
 @media(max-width:760px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.tools-grid{grid-template-columns:1fr}}
+
+/* SERVICE PAGES */
+.service-links{margin-top:1.75rem;font-weight:600}
+.service-links a{border-bottom:2px solid var(--yellow)}
+.service-links a:hover{background:var(--yellow)}
+.service-nav{margin:0 0 0 auto}
+.service-page{max-width:860px;margin:0 auto;padding:7.5rem 1.5rem 4.5rem}
+.breadcrumb{font-size:.9rem;color:var(--mute);margin-bottom:1.25rem}
+.breadcrumb a{font-weight:700;border-bottom:2px solid var(--yellow)}
+.service-page h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin-bottom:1.25rem}
+.service-page h1 em{font-style:normal;color:var(--yellow)}
+.service-intro{font-size:1.12rem;color:var(--mute);margin-bottom:1.75rem;max-width:44rem}
+.service-page h2{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.2rem);margin:2.75rem 0 1rem}
+.service-page p{color:var(--mute);margin-bottom:1rem}
+.service-page ul{margin:0 0 1rem 1.2rem;color:var(--mute)}
+.service-page li{margin-bottom:.45rem}
+.service-page a{font-weight:600}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:1rem 0}
+.price-card{background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--yellow);border-radius:14px;padding:1.4rem;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.price-card h3{font-family:var(--serif);font-size:1.3rem;margin-bottom:.5rem}
+.price{font-family:var(--display);font-size:1.45rem;color:var(--ink)!important;line-height:1.2}
+.price small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--mute);margin-top:.25rem}
+.faq{border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin-bottom:.75rem;background:#fff}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:.75rem 0 0}
+.service-cta{background:var(--light);border-radius:14px;padding:2rem;margin-top:3rem}
+.service-cta h2{margin-top:0}
+@media(max-width:760px){.price-grid{grid-template-columns:1fr}.service-nav{display:none}}
