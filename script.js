@@ -89,3 +89,30 @@ document.querySelectorAll(".shot").forEach((btn) => {
 lb.addEventListener("click", closeLb);
 document.getElementById("lbClose").addEventListener("click", closeLb);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+// Tools section: switch groups, click for a note, drag to rearrange
+const toolsTabs = document.querySelectorAll("[data-tools-tab]");
+const toolsPanels = document.querySelectorAll("[data-tools-panel]");
+const toolsNote = document.getElementById("toolsNote");
+toolsTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    toolsTabs.forEach((t) => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+    toolsPanels.forEach((panel) => { panel.hidden = panel.dataset.toolsPanel !== tab.dataset.toolsTab; });
+  });
+});
+let draggedTool = null;
+document.querySelectorAll(".tool-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".tool-card.selected").forEach((c) => c.classList.remove("selected"));
+    card.classList.add("selected");
+    if (toolsNote) toolsNote.textContent = card.querySelector("strong").textContent + ": " + card.dataset.note;
+  });
+  card.addEventListener("dragstart", () => { draggedTool = card; card.classList.add("dragging"); });
+  card.addEventListener("dragend", () => { card.classList.remove("dragging"); draggedTool = null; });
+  card.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    if (!draggedTool || draggedTool === card || draggedTool.parentElement !== card.parentElement) return;
+    const cards = [...card.parentElement.children];
+    if (cards.indexOf(draggedTool) < cards.indexOf(card)) card.after(draggedTool); else card.before(draggedTool);
+  });
+});
